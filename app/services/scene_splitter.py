@@ -16,6 +16,7 @@ from scenedetect import AdaptiveDetector, detect, split_video_ffmpeg
 
 from app.config import Settings, get_settings
 from app.errors import raise_scene_detection_failed, raise_video_split_failed
+from app.services.screen_recording import apply_screen_recording_merge
 from app.services.video_validator import validate_video_and_extract_metadata
 
 logger = logging.getLogger(__name__)
@@ -96,6 +97,12 @@ async def split_video_by_scenes(
     except (OSError, RuntimeError) as e:
         logger.error(f"场景检测失败：{e}")
         raise_scene_detection_failed(f"检测场景失败：{e!s}")
+
+    # 手机录屏里 App 内的界面切换（抽屉、弹窗、列表加载）会被误判为换镜头，
+    # 在切片前撤销这些切点；非录屏视频原样保留。
+    scene_list = apply_screen_recording_merge(
+        input_path, scene_list, settings.scene_screen_recording_merge
+    )
 
     # 将场景列表转换为 SceneInfo 对象
     scenes = _convert_scene_list(scene_list, metadata.duration_seconds)

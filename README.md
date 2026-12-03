@@ -170,6 +170,7 @@ Environment variables can be set in `.env` file:
 | `SCENE_MIN_LENGTH_SECONDS` | `0.8` | Minimum scene length |
 | `SCENE_WINDOW_WIDTH` | `2` | Detection window width |
 | `SCENE_MIN_CONTENT_VALUE` | `15.0` | Minimum content value |
+| `SCENE_SCREEN_RECORDING_MERGE` | `log` | Undo cuts caused by in-app UI changes in phone screen recordings: `off`, `log` (only log the cuts that would be merged) or `merge` |
 
 ## Project Structure
 
@@ -187,6 +188,7 @@ scene-detect-service/
 │   └── services/
 │       ├── __init__.py
 │       ├── scene_splitter.py    # Scene detection logic
+│       ├── screen_recording.py  # Phone screen-recording cut merging
 │       ├── task_storage.py      # Task management
 │       └── video_validator.py   # Video validation
 ├── tests/

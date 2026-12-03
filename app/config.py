@@ -54,6 +54,11 @@ class Settings(BaseSettings):
     scene_min_content_value: float = Field(
         default=15.0, ge=0.0, description="场景检测最小内容值"
     )
+    # 手机录屏界面切换合并：off 不处理 | log 只记录本应合并的切点 | merge 合并
+    # 详见 app/services/screen_recording.py
+    scene_screen_recording_merge: str = Field(
+        default="log", description="手机录屏界面切换合并：off | log | merge"
+    )
 
     # 任务队列配置
     # 并发 worker 数：同时处理的视频数。每个视频占用 1 路 NVENC + 1 个 CPU 线程，
@@ -94,6 +99,15 @@ class Settings(BaseSettings):
         normalized = value.strip().lower()
         if normalized not in {"auto", "cuda", "none"}:
             raise ValueError("FFMPEG_HW_ACCEL 必须是 auto、cuda 或 none")
+        return normalized
+
+    @field_validator("scene_screen_recording_merge")
+    @classmethod
+    def validate_screen_recording_merge(cls, value: str) -> str:
+        """只接受明确的模式，避免拼写错误静默关闭或开启合并。"""
+        normalized = value.strip().lower()
+        if normalized not in {"off", "log", "merge"}:
+            raise ValueError("SCENE_SCREEN_RECORDING_MERGE 必须是 off、log 或 merge")
         return normalized
 
     @field_validator("workspace_root", mode="before")
