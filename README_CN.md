@@ -139,6 +139,7 @@ curl -X DELETE http://127.0.0.1:28200/api/v1/videos/split/{task_id}
 | TASK_TTL_SECONDS | 86400 | 任务保留时间（24小时） |
 | DETECTOR_THRESHOLD | 27.0 | 场景检测阈值 |
 | MIN_SCENE_SECONDS | 0.5 | 最小场景时长 |
+| SCENE_SCREEN_RECORDING_MERGE | log | 手机录屏中 App 内界面切换造成的误切：off 不处理，log 只记录本应合并的切点，merge 合并 |
 
 ## 项目结构
 
@@ -155,7 +156,8 @@ scene-detect-service/
 │   └── services/
 │       ├── task_storage.py      # 任务存储
 │       ├── video_validator.py   # 视频验证
-│       └── scene_splitter.py    # 场景分割
+│       ├── scene_splitter.py    # 场景分割
+│       └── screen_recording.py  # 手机录屏误切合并
 ├── tests/
 │   ├── test_health.py
 │   └── test_scene_splitter.py

@@ -10,6 +10,8 @@ requires-python = ">=3.10"
 dependencies = [
     "aiofiles>=25.1.0",
     "fastapi>=0.141.1",
+    "numpy>=2.0",
+    "opencv-python>=4.8",
     "pydantic-settings>=2.14.2",
     "python-multipart>=0.0.32",
     "scenedetect>=0.7.1",
